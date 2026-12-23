@@ -8,15 +8,16 @@ export const SITE_CONFIG = {
   tagline: "GROW WITH GOO",
   url: "https://goomarket.org",
   email: "support@goomarket.org",
-  // Replace with your live WhatsApp link (e.g. https://wa.link/...)
-  whatsappUrl: "https://wa.me/",
+  // Live WhatsApp Click-to-Chat link (+66 95 216 5213)
+  whatsappUrl:
+    "https://wa.me/66952165213?text=Hello%20goomarket.org%2C%20I%20would%20like%20to%20get%20an%20ID.",
   // Replace with your live Android APK download link
   apkDownloadUrl: "#download-apk",
   // Replace with your live signup/platform URL
   signupUrl: "#open-account",
-  // Replace with your live support phone number (tel: link)
-  phoneDisplay: "",
-  phoneHref: "tel:+0000000000",
+  // Support phone number (+66 95 216 5213)
+  phoneDisplay: "+66 95 216 5213",
+  phoneHref: "tel:+66952165213",
   // Replace with your registered business address (left clean so no third-party address is copied)
   addressLabel: "Website: goomarket.org  •  Email: support@goomarket.org",
 };

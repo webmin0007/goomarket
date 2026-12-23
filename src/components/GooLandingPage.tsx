@@ -119,7 +119,8 @@ export function GooLandingPage() {
               className="flex flex-wrap items-center justify-center gap-[20px]"
             >
               <WhatsAppBadgeButton
-                onClick={() => openModal("Get ID on WhatsApp")}
+                href={SITE_CONFIG.whatsappUrl}
+                target="_blank"
               />
               <AndroidApkBadgeButton
                 onClick={() => openModal("Download Android App")}
@@ -198,7 +199,8 @@ export function GooLandingPage() {
                   has never been easier…
                 </p>
                 <WhatsAppBadgeButton
-                  onClick={() => openModal("Start Your Journey")}
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
                 />
               </motion.div>
             </div>
@@ -412,7 +414,8 @@ export function GooLandingPage() {
             </p>
             <div className="flex justify-center">
               <WhatsAppBadgeButton
-                onClick={() => openModal("Instant Deposit & Withdrawal Support")}
+                href={SITE_CONFIG.whatsappUrl}
+                target="_blank"
               />
             </div>
           </div>
@@ -502,14 +505,15 @@ export function GooLandingPage() {
       {/* ================================================================
           FLOATING WHATSAPP BUTTON (bottom-right, always visible on display)
          ================================================================ */}
-      <button
-        type="button"
-        onClick={() => openModal("Get ID on WhatsApp")}
+      <a
+        href={SITE_CONFIG.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Chat with Goo market on WhatsApp"
         className="animate-goo-wa fixed bottom-[20px] right-[16px] z-30 flex h-[58px] w-[58px] cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#29A71A] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-transform hover:scale-105"
       >
         <WhatsAppIcon className="h-[34px] w-[34px]" />
-      </button>
+      </a>
 
       {/* Modals */}
       <ContactModal
