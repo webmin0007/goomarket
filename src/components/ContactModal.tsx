@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, X } from "lucide-react";
 import { ID_OPTIONS, SITE_CONFIG } from "@/config/site";
+import { WhatsAppIcon } from "./ActionBadges";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -195,6 +196,16 @@ export function ContactModal({
                   >
                     Submit
                   </button>
+
+                  <a
+                    href={SITE_CONFIG.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#29A71A] px-[24px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#229215]"
+                  >
+                    <WhatsAppIcon className="h-6 w-6" />
+                    Get ID on WhatsApp
+                  </a>
                 </form>
               </>
             )}

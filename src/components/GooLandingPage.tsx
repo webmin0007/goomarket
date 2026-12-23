@@ -8,7 +8,11 @@ import {
   MARKETS_LIST,
   SITE_CONFIG,
 } from "@/config/site";
-import { AndroidApkBadgeButton, WhatsAppBadgeButton } from "./ActionBadges";
+import {
+  AndroidApkBadgeButton,
+  WhatsAppBadgeButton,
+  WhatsAppIcon,
+} from "./ActionBadges";
 import { ContactModal } from "./ContactModal";
 import { GooMarketLogo } from "./GooMarketLogo";
 import {
@@ -81,28 +85,29 @@ export function GooLandingPage() {
            ================================================================ */}
         <section
           id="feature"
-          className="relative flex min-h-[850px] items-end bg-[#080808] bg-cover bg-left-top max-xl:min-h-[800px] max-lg:min-h-[720px] max-md:min-h-[650px] max-[568px]:min-h-0 max-[568px]:bg-[position:82%_14%] max-[568px]:pt-[155px]"
-          style={{ backgroundImage: "url('/images/hero-banner.jpg')" }}
+          className="relative flex min-h-[850px] items-end overflow-hidden bg-[#1A1402] bg-cover bg-left-top max-xl:min-h-[800px] max-lg:min-h-[720px] max-md:min-h-[650px] max-[568px]:min-h-0 max-[568px]:bg-[position:82%_14%] max-[568px]:pt-[155px]"
+          style={{
+            backgroundImage: "url('/images/hero-banner.jpg')",
+            filter: "saturate(1.15) brightness(1.04)",
+          }}
         >
-          {/* Subtle readability overlay keeping right wireframe bull bright */}
+          {/* Luminous yellow fade screen filter matching tradeangel8.com's tinted hero */}
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/75"
+            className="goo-yellow-hero-filter pointer-events-none absolute inset-0"
             aria-hidden="true"
           />
 
           <div className="goo-container relative z-10 text-center">
-            {/* Centered Headline */}
+            {/* Centered Headline — exact match to tradeangel8.com */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
               className="mb-[40px]"
             >
-              <h1 className="goo-hero-shadow text-[60px] font-normal leading-[1.2] text-white max-lg:text-[50px] max-md:text-[40px] max-[568px]:text-[30px]">
+              <h1 className="goo-banner-text-shadow text-[60px] font-normal leading-[1.2] text-white max-lg:text-[50px] max-md:text-[40px] max-[568px]:text-[30px]">
                 <span className="block font-normal">Learn with us,</span>
-                <b className="block font-semibold">
-                  All about <span className="text-[#F7DC3F]">Sharemarket.</span>
-                </b>
+                <b className="block font-semibold">All about Sharemarket.</b>
               </h1>
             </motion.div>
 
@@ -160,12 +165,12 @@ export function GooLandingPage() {
         <section id="about" className="mt-[70px] bg-white max-xl:mt-0">
           {/* 2. Journey / Starting Amount Banner */}
           <div
-            className="relative mx-auto mb-[90px] max-w-[1800px] overflow-hidden bg-[#10100E] bg-cover bg-center max-xl:mb-[60px] max-[568px]:mb-[40px]"
+            className="relative mx-auto mb-[90px] max-w-[1800px] overflow-hidden bg-[#2B2102] bg-cover bg-center max-xl:mb-[60px] max-[568px]:mb-[40px]"
             style={{ backgroundImage: "url('/images/journey-banner.jpg')" }}
           >
-            {/* Dark-left overlay for crisp legible white + yellow copy */}
+            {/* Luminous golden-yellow fade screen matching tradeangel8.com's amber banner */}
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/20"
+              className="goo-yellow-journey-filter pointer-events-none absolute inset-0"
               aria-hidden="true"
             />
             <div className="relative z-10 py-[63px] pl-[235px] pr-[24px] max-[1460px]:pl-[120px] max-xl:pl-[65px] max-lg:pl-[35px] max-[568px]:px-[20px] max-[568px]:py-[45px]">
@@ -174,7 +179,7 @@ export function GooLandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.5 }}
-                className="max-w-[780px]"
+                className="goo-banner-text-shadow max-w-[780px]"
               >
                 <h3 className="text-[44px] font-light leading-[1.05] text-white max-xl:text-[40px] max-lg:text-[30px] max-[568px]:text-[22px]">
                   Start Your
@@ -183,13 +188,13 @@ export function GooLandingPage() {
                   </span>
                 </h3>
                 <span
-                  className="block leading-none text-[#F7DC3F] max-[1460px]:text-[100px] max-[1299px]:text-[90px] max-xl:text-[80px] max-lg:text-[65px] max-[568px]:text-[48px] text-[120px]"
+                  className="block leading-none text-white max-[1460px]:text-[100px] max-[1299px]:text-[90px] max-xl:text-[80px] max-lg:text-[65px] max-[568px]:text-[48px] text-[120px]"
                   style={{ fontFamily: "var(--font-russo-one), 'Russo One', sans-serif" }}
                 >
                   ₹1000/-
                 </span>
                 <p className="mb-[26px] mt-[14px] text-[28px] leading-[1.2] text-white xl:whitespace-nowrap xl:text-[30px] max-xl:text-[24px] max-[568px]:text-[16px]">
-                  With <b className="font-semibold text-[#F7DC3F]">{SITE_CONFIG.domain}</b>{" "}
+                  With <b className="font-semibold">{SITE_CONFIG.domain}</b>{" "}
                   has never been easier…
                 </p>
                 <WhatsAppBadgeButton
@@ -287,12 +292,12 @@ export function GooLandingPage() {
                right-aligned 3 white accordion cards (no section heading)
            ================================================================ */}
         <section
-          className="relative bg-[#14120A] bg-cover bg-left py-[100px] max-[1299px]:py-[80px] max-xl:py-[70px] max-lg:py-[60px] max-sm:bg-[position:28%_top] max-sm:bg-[length:auto_280px] max-sm:bg-no-repeat max-sm:pb-[40px] max-sm:pt-[220px]"
+          className="relative bg-[#261D03] bg-cover bg-left py-[100px] max-[1299px]:py-[80px] max-xl:py-[70px] max-lg:py-[60px] max-sm:bg-[position:28%_top] max-sm:bg-[length:auto_280px] max-sm:bg-no-repeat max-sm:pb-[40px] max-sm:pt-[220px]"
           style={{ backgroundImage: "url('/images/faq-bull-banner.jpg')" }}
         >
-          {/* Subtle yellow-black gradient scrim behind right column */}
+          {/* Luminous yellow fade screen behind accordion matching tradeangel8.com */}
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/10 via-black/25 to-black/50"
+            className="goo-yellow-faq-filter pointer-events-none absolute inset-0"
             aria-hidden="true"
           />
           <div className="goo-container relative z-10 flex justify-end">
@@ -352,11 +357,12 @@ export function GooLandingPage() {
             5. OPEN LIVE & DEMO ACCOUNT BANNER — Full-bleed black/yellow globe
            ================================================================ */}
         <section
-          className="relative bg-[#060606] bg-cover bg-center py-[90px] max-xl:py-[70px] max-lg:py-[60px] max-[568px]:py-[40px]"
+          className="relative bg-[#241B02] bg-cover bg-center py-[90px] max-xl:py-[70px] max-lg:py-[60px] max-[568px]:py-[40px]"
           style={{ backgroundImage: "url('/images/demo-banner.jpg')" }}
         >
+          {/* Luminous yellow fade screen filter matching tradeangel8.com's cyan banner */}
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/90 via-black/68 to-black/20 sm:from-black/80 sm:via-black/45 sm:to-transparent"
+            className="goo-yellow-demo-filter pointer-events-none absolute inset-0"
             aria-hidden="true"
           />
           <div className="goo-container relative z-10">
@@ -366,18 +372,18 @@ export function GooLandingPage() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5 }}
             >
-              <h5 className="mb-[30px] text-[60px] uppercase leading-[1.05] text-white max-[1299px]:text-[50px] max-lg:text-[40px] max-[568px]:mb-[22px] max-[568px]:text-[28px]">
+              <h5 className="goo-banner-text-shadow mb-[30px] text-[60px] uppercase leading-[1.05] text-white max-[1299px]:text-[50px] max-lg:text-[40px] max-[568px]:mb-[22px] max-[568px]:text-[28px]">
                 <span className="block font-normal">
-                  OPEN <b className="font-black text-[#F7DC3F]">LIVE &amp;</b>
+                  OPEN <b className="font-black">LIVE &amp;</b>
                 </span>
                 <span className="block font-normal">
-                  <b className="font-black text-[#F7DC3F]">DEMO</b> ACCOUNT
+                  <b className="font-black">DEMO</b> ACCOUNT
                 </span>
               </h5>
               <button
                 type="button"
                 onClick={() => openModal("Open Live & Demo Account")}
-                className="cursor-pointer rounded-[4px] border border-white bg-transparent px-[25px] py-[16px] text-[24px] font-semibold uppercase leading-none text-white transition-all duration-200 hover:border-[#F7DC3F] hover:bg-[#F7DC3F] hover:text-[#0A0A0A] max-lg:text-[20px] max-[568px]:px-[18px] max-[568px]:py-[13px] max-[568px]:text-[16px]"
+                className="cursor-pointer rounded-[4px] border-2 border-white bg-black/20 px-[25px] py-[16px] text-[24px] font-semibold uppercase leading-none text-white backdrop-blur-[2px] transition-all duration-200 hover:bg-white hover:text-[#0A0A0A] max-lg:text-[20px] max-[568px]:px-[18px] max-[568px]:py-[13px] max-[568px]:text-[16px]"
               >
                 OPEN ACCOUNT
               </button>
@@ -482,15 +488,27 @@ export function GooLandingPage() {
       </footer>
 
       {/* ================================================================
-          FLOATING STICKY CALL BUTTON (bottom-left circle, yellow + black)
+          FLOATING CALL BUTTON (bottom-left, matching reference position)
          ================================================================ */}
       <button
         type="button"
         onClick={() => openModal("Request a Call Back")}
         aria-label="Contact Goo market by phone"
-        className="fixed bottom-[20px] right-[18px] z-30 flex h-[55px] w-[55px] cursor-pointer items-center justify-center rounded-full border-2 border-[#0A0A0A] bg-[#F7DC3F] text-[#0A0A0A] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-transform hover:scale-105"
+        className="fixed bottom-[20px] left-[12px] z-30 flex h-[54px] w-[54px] cursor-pointer items-center justify-center rounded-full border-2 border-[#0A0A0A] bg-[#F7DC3F] text-[#0A0A0A] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-transform hover:scale-105"
       >
-        <Phone className="animate-goo-call h-[24px] w-[24px] fill-current" />
+        <Phone className="animate-goo-call h-[23px] w-[23px] fill-current" />
+      </button>
+
+      {/* ================================================================
+          FLOATING WHATSAPP BUTTON (bottom-right, always visible on display)
+         ================================================================ */}
+      <button
+        type="button"
+        onClick={() => openModal("Get ID on WhatsApp")}
+        aria-label="Chat with Goo market on WhatsApp"
+        className="animate-goo-wa fixed bottom-[20px] right-[16px] z-30 flex h-[58px] w-[58px] cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#29A71A] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-transform hover:scale-105"
+      >
+        <WhatsAppIcon className="h-[34px] w-[34px]" />
       </button>
 
       {/* Modals */}

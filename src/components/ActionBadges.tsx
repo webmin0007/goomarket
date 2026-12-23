@@ -9,9 +9,34 @@ interface BadgeButtonProps {
   className?: string;
 }
 
+/** Crisp WhatsApp speech-bubble glyph */
+export function WhatsAppIcon({ className = "h-9 w-9" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className={className}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        fill="#FFFFFF"
+        d="M16 3C8.82 3 3 8.7 3 15.73c0 2.52.75 4.86 2.04 6.84L3 29l6.68-1.97A13.15 13.15 0 0 0 16 28.46c7.18 0 13-5.7 13-12.73C29 8.7 23.18 3 16 3Z"
+      />
+      <path
+        fill="#29A71A"
+        d="M16 5.6c-5.72 0-10.37 4.55-10.37 10.13 0 2.13.68 4.18 1.97 5.88l.31.4-1.17 3.47 3.63-1.07.39.24A10.5 10.5 0 0 0 16 25.86c5.72 0 10.37-4.55 10.37-10.13S21.72 5.6 16 5.6Z"
+      />
+      <path
+        fill="#FFFFFF"
+        d="M21.95 19.04c-.26-.13-1.56-.76-1.8-.85-.24-.09-.42-.13-.59.13-.18.26-.68.85-.84 1.03-.15.17-.31.2-.57.06-.26-.13-1.11-.41-2.12-1.3-.78-.69-1.31-1.54-1.47-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.4-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.59-1.42-.81-1.95-.21-.5-.43-.44-.59-.44h-.51c-.17 0-.46.06-.7.33-.24.26-.92.9-.92 2.17s.94 2.52 1.08 2.7c.13.17 1.86 2.8 4.5 3.92.63.27 1.12.43 1.5.55.63.2 1.21.17 1.66.1.5-.07 1.56-.63 1.78-1.24.22-.61.22-1.13.15-1.24-.06-.11-.24-.18-.5-.31Z"
+      />
+    </svg>
+  );
+}
+
 /**
- * Cohesive Black, White & Yellow WhatsApp CTA badge matching the exact
- * dimensions (~210x70px) and layout of the reference's `w-btn.png`.
+ * Recognizable WhatsApp badge matching tradeangel8.com's `GET ID ON WHATSAPP` button:
+ * green rounded card (#29A71A) with white WhatsApp icon & white stacked label.
  */
 export function WhatsAppBadgeButton({
   onClick,
@@ -21,29 +46,14 @@ export function WhatsAppBadgeButton({
 }: BadgeButtonProps) {
   const inner = (
     <span
-      className={`inline-flex h-[68px] min-w-[218px] items-center justify-center gap-3 rounded-[10px] border-2 border-[#0A0A0A]/10 bg-[#F7DC3F] px-5 text-[#0A0A0A] shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-all duration-200 hover:opacity-90 hover:shadow-[0_10px_28px_rgba(247,220,63,0.38)] sm:h-[70px] sm:min-w-[228px] ${className}`}
+      className={`inline-flex h-[68px] min-w-[222px] items-center justify-center gap-3 rounded-[10px] border border-white/25 bg-[#29A71A] px-5 text-white shadow-[0_10px_28px_rgba(0,0,0,0.3)] transition-all duration-200 hover:bg-[#229215] hover:shadow-[0_12px_32px_rgba(41,167,26,0.4)] sm:h-[70px] sm:min-w-[234px] ${className}`}
     >
-      {/* Crisp WhatsApp glyph in black */}
-      <svg
-        viewBox="0 0 32 32"
-        className="h-9 w-9 shrink-0"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          fill="#0A0A0A"
-          d="M16 3C8.82 3 3 8.7 3 15.73c0 2.52.75 4.86 2.04 6.84L3 29l6.68-1.97A13.15 13.15 0 0 0 16 28.46c7.18 0 13-5.7 13-12.73C29 8.7 23.18 3 16 3Z"
-        />
-        <path
-          fill="#F7DC3F"
-          d="M22.58 19.38c-.3-.15-1.76-.86-2.03-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.46-.89-.78-1.49-1.74-1.66-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1-1.04 2.45s1.07 2.84 1.22 3.04c.15.2 2.1 3.16 5.08 4.43.71.3 1.26.48 1.69.62.71.22 1.36.19 1.87.11.57-.08 1.76-.71 2.01-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.57-.35Z"
-        />
-      </svg>
+      <WhatsAppIcon className="h-9 w-9 shrink-0" />
       <span className="flex flex-col text-left leading-[1.08]">
-        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#0A0A0A]/85">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-white/95">
           GET ID ON
         </span>
-        <span className="text-[20px] font-extrabold uppercase tracking-[0.02em] text-[#0A0A0A]">
+        <span className="text-[20px] font-extrabold uppercase tracking-[0.02em] text-white">
           WHATSAPP
         </span>
       </span>
@@ -52,7 +62,11 @@ export function WhatsAppBadgeButton({
 
   if (href && !onClick) {
     return (
-      <a href={href} target={target} rel={target === "_blank" ? "noopener noreferrer" : undefined}>
+      <a
+        href={href}
+        target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
+      >
         {inner}
       </a>
     );
@@ -66,8 +80,7 @@ export function WhatsAppBadgeButton({
 }
 
 /**
- * Cohesive Black, White & Yellow Android APK CTA badge matching the exact
- * dimensions (~212x70px) and layout of the reference's `android.png`.
+ * Black/white/yellow Android APK badge matching tradeangel8.com's `DOWNLOAD APK android`.
  */
 export function AndroidApkBadgeButton({
   onClick,
@@ -77,9 +90,9 @@ export function AndroidApkBadgeButton({
 }: BadgeButtonProps) {
   const inner = (
     <span
-      className={`inline-flex h-[68px] min-w-[218px] items-center justify-center gap-3 rounded-[10px] border-2 border-white bg-[#0A0A0A] px-5 text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-200 hover:border-[#F7DC3F] hover:opacity-90 sm:h-[70px] sm:min-w-[228px] ${className}`}
+      className={`inline-flex h-[68px] min-w-[222px] items-center justify-center gap-3 rounded-[10px] border-2 border-white bg-[#0A0A0A] px-5 text-white shadow-[0_10px_28px_rgba(0,0,0,0.38)] transition-all duration-200 hover:border-[#F7DC3F] hover:opacity-95 sm:h-[70px] sm:min-w-[234px] ${className}`}
     >
-      {/* Crisp Android icon in brand yellow */}
+      {/* Android icon in brand yellow matching black/white/yellow theme */}
       <svg
         viewBox="0 0 32 32"
         className="h-9 w-9 shrink-0"
@@ -105,7 +118,7 @@ export function AndroidApkBadgeButton({
         <rect x="17.6" y="24.8" width="2.8" height="4.2" rx="1.4" fill="#F7DC3F" />
       </svg>
       <span className="flex flex-col text-left leading-[1.06]">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-white/85">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-white/90">
           DOWNLOAD APK
         </span>
         <span className="text-[22px] font-bold lowercase tracking-[-0.02em] text-white">
@@ -117,7 +130,11 @@ export function AndroidApkBadgeButton({
 
   if (href && !onClick) {
     return (
-      <a href={href} target={target} rel={target === "_blank" ? "noopener noreferrer" : undefined}>
+      <a
+        href={href}
+        target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
+      >
         {inner}
       </a>
     );
