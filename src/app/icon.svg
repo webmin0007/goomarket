@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#231F20"/>
+  <!-- True circle center (64,64), r=38, stroke=13 -->
+  <path
+    d="M96.9 45.0 A38 38 0 1 0 34.9 88.4"
+    stroke="#FFFFFF"
+    stroke-width="13"
+    stroke-linecap="butt"
+  />
+  <path
+    d="M40.6 93.9 A38 38 0 0 0 101.8 68.0 L59 68.0"
+    stroke="#F7DC3F"
+    stroke-width="13"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+</svg>

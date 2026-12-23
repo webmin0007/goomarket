@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-goo-black: #0a0a0a;
+  --color-goo-charcoal: #231f20;
+  --color-goo-surface: #141414;
+  --color-goo-yellow: #f7dc3f;
+  --color-goo-yellow-hover: #e5c71e;
+  --color-goo-gold-dark: #b89600;
+  --color-goo-white: #ffffff;
+  --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-display: var(--font-russo-one), "Russo One", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Exact container max-width matching reference (1260px) */
+.goo-container {
+  width: 100%;
+  max-width: 1260px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+/* Hero icon vertical floating animation matching reference `mover 1s infinite alternate` */
+@keyframes goo-mover {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-16px);
+  }
+}
+
+.animate-goo-mover {
+  animation: goo-mover 1.2s ease-in-out infinite alternate;
+}
+
+@media (max-width: 992px) {
+  @keyframes goo-mover {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-12px);
+    }
+  }
+}
+
+/* Floating call button wiggle matching reference `innerCircle` */
+@keyframes goo-call-wiggle {
+  0% {
+    transform: rotate(-10deg) scale(1);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+.animate-goo-call {
+  animation: goo-call-wiggle 1s ease-in-out infinite alternate;
+}
+
+/* Subtle faint chart watermark for Available Markets white band */
+.goo-markets-watermark {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+    linear-gradient(to top, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Text shadow matching .sec-title */
+.goo-hero-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+::selection {
+  background-color: #f7dc3f;
+  color: #0a0a0a;
+}

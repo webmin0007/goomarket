@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 176" fill="none">
+  <rect width="560" height="176" fill="#231F20"/>
+  <!-- Exact circle center (62, 62), r=42, stroke=14 -->
+  <g transform="translate(22, 16)">
+    <path
+      d="M98.4 41.0 A42 42 0 1 0 29.8 89.0"
+      stroke="#FFFFFF"
+      stroke-width="14"
+      stroke-linecap="butt"
+    />
+    <path
+      d="M36.1 95.1 A42 42 0 0 0 103.8 66.0 L57 66.0"
+      stroke="#F7DC3F"
+      stroke-width="14"
+      stroke-linecap="butt"
+      stroke-linejoin="miter"
+    />
+    <text
+      x="114"
+      y="97"
+      fill="#F7DC3F"
+      font-family="Plus Jakarta Sans, Poppins, Montserrat, Arial, sans-serif"
+      font-size="68"
+      font-weight="800"
+      letter-spacing="-1.5"
+    >oo market</text>
+    <line x1="90" y1="106" x2="482" y2="106" stroke="#F7DC3F" stroke-width="3.5"/>
+    <text
+      x="286"
+      y="134"
+      text-anchor="middle"
+      fill="#FFFFFF"
+      font-family="Plus Jakarta Sans, Poppins, Montserrat, Arial, sans-serif"
+      font-size="22"
+      font-weight="600"
+      letter-spacing="6.5"
+    >GROW WITH GOO</text>
+  </g>
+</svg>
